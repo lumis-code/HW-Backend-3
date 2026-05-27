@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>New Car</title>
+  </head>
+  <body>
+    <h1>Add New Car</h1>
+    <p><a href="/cars">All cars</a> | <a href="/cars/search">Search cars</a></p>
+    {% if error %}
+      <p style="color: red">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="/cars/new">
+      <div>
+        <label for="name">Name:</label>
+        <input id="name" name="name" value="{{ name or '' }}" required />
+      </div>
+      <div>
+        <label for="year">Year:</label>
+        <input id="year" name="year" type="number" value="{{ year or '' }}" />
+      </div>
+      <div>
+        <button type="submit">Add</button>
+      </div>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Search Cars</title>
+  </head>
+  <body>
+    <h1>Search Cars</h1>
+    <p><a href="/cars">All cars</a> | <a href="/cars/new">Add new car</a></p>
+    <form method="get" action="/cars/search">
+      <label for="car_name">Car name:</label>
+      <input id="car_name" name="car_name" value="{{ query }}" />
+      <button type="submit">Search</button>
+    </form>
+
+    {% if query %}
+      <h2>Results for "{{ query }}"</h2>
+      {% if cars %}
+        <ul>
+        {% for car in cars %}
+          <li>{{ car.name }} {% if car.year %}({{ car.year }}){% endif %}</li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p>No matching cars.</p>
+      {% endif %}
+    {% endif %}
+  </body>
+</html>
